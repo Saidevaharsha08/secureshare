@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureShare - Security Alert</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .alert-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-2xl);
+        }
+
+        .alert-container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .alert-box {
+            background: var(--bg-card);
+            backdrop-filter: blur(24px);
+            border: 2px solid var(--danger);
+            border-radius: var(--radius-xl);
+            padding: var(--space-3xl);
+            text-align: center;
+            animation: alertShake 0.6s ease-out, alertPulseGlow 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes alertShake {
+            0%, 100% { transform: translateX(0); }
+            10% { transform: translateX(-10px); }
+            20% { transform: translateX(10px); }
+            30% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            50% { transform: translateX(-5px); }
+            60% { transform: translateX(5px); }
+            70% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+            90% { transform: translateX(-2px); }
+        }
+
+        @keyframes alertPulseGlow {
+            0%, 100% { box-shadow: 0 0 30px var(--danger-glow); }
+            50% { box-shadow: 0 0 60px var(--danger-glow); }
+        }
+
+        .alert-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-danger);
+        }
+
+        .alert-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto var(--space-xl);
+            background: var(--gradient-danger);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            animation: alertIconPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes alertIconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .alert-box h1 {
+            color: var(--danger);
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--space-md);
+        }
+
+        .alert-box > p {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xl);
+            font-size: var(--font-size-sm);
+            line-height: 1.7;
+        }
+
+        .alert-details {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-xl);
+            text-align: left;
+        }
+
+        .alert-details h4 {
+            color: var(--danger);
+            font-size: var(--font-size-sm);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .alert-details ul {
+            list-style: none;
+        }
+
+        .alert-details li {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) 0;
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+
+        .alert-details li::before {
+            content: "⚠️";
+            font-size: 12px;
+        }
+
+        .btn-alert {
+            width: 100%;
+            padding: var(--space-lg);
+            font-size: var(--font-size-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-alert::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn-alert:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .security-tips {
+            margin-top: var(--space-xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .security-tips h4 {
+            font-size: var(--font-size-sm);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--space-md);
+        }
+
+        .tips-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            justify-content: center;
+        }
+
+        .tip-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-md);
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="alert-page">
+        <div class="alert-container">
+            <div class="alert-box">
+                <div class="alert-icon">🚨</div>
+                <h1>TAMPERING DETECTED</h1>
+                <p>File integrity has been compromised. The file you received does not match the original and may have been modified by an unauthorized party.</p>
+
+                <div class="alert-details">
+                    <h4>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                        </svg>
+                        What This Means
+                    </h4>
+                    <ul>
+                        <li>File content has been altered after encryption</li>
+                        <li>Checksums do not match the original record</li>
+                        <li>Potential security breach detected</li>
+                    </ul>
+                </div>
+
+                <button onclick="window.location.href='/dashboard'" class="btn btn-danger btn-alert">
+                    <span>←</span>
+                    <span>Return to Dashboard</span>
+                </button>
+
+                <div class="security-tips">
+                    <h4>Recommended Actions</h4>
+                    <div class="tips-list">
+                        <span class="tip-badge">🔄 Request new file</span>
+                        <span class="tip-badge">📞 Contact sender</span>
+                        <span class="tip-badge">🔍 Scan system</span>
+                        <span class="tip-badge">🔐 Verify keys</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

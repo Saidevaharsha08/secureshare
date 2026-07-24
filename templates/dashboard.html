@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureShare - Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .dashboard-layout {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) var(--space-xl);
+            background: rgba(3, 7, 18, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .header-logo {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-accent);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .header-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+        }
+
+        .header-title span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: var(--font-size-sm);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        /* Main Content */
+        .dashboard-main {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: var(--space-xl);
+            padding: var(--space-xl);
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            height: fit-content;
+            position: sticky;
+            top: calc(60px + var(--space-xl));
+        }
+
+        .user-profile {
+            text-align: center;
+            padding-bottom: var(--space-xl);
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: var(--space-xl);
+        }
+
+        .user-avatar {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto var(--space-md);
+            background: var(--gradient-accent);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            box-shadow: var(--shadow-glow);
+            animation: avatarGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes avatarGlow {
+            0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
+            50% { box-shadow: 0 0 40px var(--accent-glow); }
+        }
+
+        .user-profile h3 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-xs);
+        }
+
+        .user-profile p {
+            font-size: var(--font-size-sm);
+            color: var(--text-muted);
+        }
+
+        /* Trust Score */
+        .trust-section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .trust-section h4 {
+            font-size: var(--font-size-xs);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: var(--space-md);
+        }
+
+        .trust-ring-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .trust-ring {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .trust-ring svg {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+
+        .trust-ring-bg {
+            fill: none;
+            stroke: var(--bg-tertiary);
+            stroke-width: 8;
+        }
+
+        .trust-ring-fill {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 251;
+            stroke-dashoffset: 251;
+            transition: stroke-dashoffset 1.5s ease-out;
+        }
+
+        .trust-ring-fill.high { stroke: var(--success); }
+        .trust-ring-fill.medium { stroke: var(--warning); }
+        .trust-ring-fill.low { stroke: var(--danger); }
+
+        .trust-ring-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .trust-ring-value {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+        }
+
+        .trust-ring-label {
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+        }
+
+        /* Security Panel */
+        .security-panel {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .security-panel h4 {
+            font-size: var(--font-size-xs);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .security-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: var(--font-size-sm);
+        }
+
+        .security-stat:last-child {
+            border-bottom: none;
+        }
+
+        .security-stat-label {
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .security-stat-value {
+            font-weight: 600;
+        }
+
+        .security-stat-value.safe { color: var(--success); }
+        .security-stat-value.warning { color: var(--warning); }
+        .security-stat-value.danger { color: var(--danger); }
+
+        /* Activity Timeline */
+        .activity-section h4 {
+            font-size: var(--font-size-xs);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: var(--space-md);
+        }
+
+        .activity-timeline {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .activity-timeline::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .activity-timeline::-webkit-scrollbar-thumb {
+            background: var(--border-subtle);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            padding: var(--space-sm) 0;
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+        }
+
+        .timeline-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-primary);
+            border-radius: var(--radius-full);
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .timeline-item .action {
+            color: var(--text-primary);
+        }
+
+        /* Chat Area */
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-lg) var(--space-xl);
+            background: var(--bg-glass);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .chat-header-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-glow);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .chat-header h3 {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+        }
+
+        .chat-header p {
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+        }
+
+        .chat-header-status {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-xs);
+            color: var(--success);
+        }
+
+        .chat-header-status::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: statusPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Messages */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-xl);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            max-height: 450px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--border-subtle);
+            border-radius: 3px;
+        }
+
+        /* Message */
+        .message {
+            display: flex;
+            gap: var(--space-md);
+            max-width: 70%;
+            animation: messageIn 0.3s ease-out;
+        }
+
+        @keyframes messageIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.sent {
+            margin-left: auto;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-accent);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .message.sent .message-avatar {
+            background: var(--gradient-success);
+        }
+
+        .message-content {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            border-top-left-radius: var(--radius-sm);
+            padding: var(--space-md) var(--space-lg);
+        }
+
+        .message.sent .message-content {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            border-top-left-radius: var(--radius-lg);
+            border-top-right-radius: var(--radius-sm);
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-xs);
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+        }
+
+        .message.sent .message-header {
+            color: rgba(255, 255, 255, 0.7);
+            justify-content: flex-end;
+        }
+
+        .message-sender {
+            font-weight: 600;
+        }
+
+        .message-time {
+            opacity: 0.7;
+        }
+
+        .message-text {
+            font-size: var(--font-size-sm);
+            line-height: 1.5;
+        }
+
+        .message-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-sm);
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+        }
+
+        .message.sent .message-meta {
+            color: rgba(255, 255, 255, 0.7);
+            justify-content: flex-end;
+        }
+
+        .msg-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .msg-status svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .msg-status.delivered { color: var(--success); }
+        .msg-status.pending { color: var(--warning); }
+
+        /* Download Button */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--gradient-accent);
+            border-radius: var(--radius-md);
+            color: white;
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            transition: var(--transition-base);
+            text-decoration: none;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+            color: white;
+        }
+
+        /* Chat Input */
+        .chat-input-area {
+            padding: var(--space-lg) var(--space-xl);
+            background: var(--bg-glass);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .send-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .form-row {
+            display: flex;
+            gap: var(--space-md);
+        }
+
+        .form-row .input-wrapper {
+            flex: 1;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper .input {
+            width: 100%;
+            padding-right: 50px;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: var(--space-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-selected {
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-main {
+                grid-template-columns: 260px 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-main {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .message {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="header-logo">🔐</div>
+                <div class="header-title">
+                    SecureShare
+                    <span>// Secure File Transfer</span>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button class="notify-btn" onclick="checkNotifications()" data-tooltip="Notifications">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                    </svg>
+                    <span id="badge" class="badge hidden">0</span>
+                </button>
+
+                <a href="/logout" class="btn btn-ghost btn-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    Logout
+                </a>
+            </div>
+        </header>
+
+        <!-- Main -->
+        <main class="dashboard-main">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="user-profile">
+                    <div class="user-avatar">{{ session['user'][0].upper() }}</div>
+                    <h3>{{ session['user'] }}</h3>
+                    <p>🔐 Secure Session Active</p>
+                </div>
+
+                <!-- Trust Score -->
+                <div class="trust-section">
+                    <h4>Trust Score</h4>
+                    <div class="trust-ring-container">
+                        <div class="trust-ring">
+                            <svg viewBox="0 0 90 90">
+                                <circle class="trust-ring-bg" cx="45" cy="45" r="40"/>
+                                <circle class="trust-ring-fill {% if trust >= 70 %}high{% elif trust >= 40 %}medium{% else %}low{% endif %}"
+                                        cx="45" cy="45" r="40"
+                                        style="stroke-dashoffset: {{ 251 - (251 * trust / 100) }}"/>
+                            </svg>
+                            <div class="trust-ring-text">
+                                <div class="trust-ring-value">{{ trust }}%</div>
+                                <div class="trust-ring-label">Trust</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Info -->
+                <div class="security-panel">
+                    <h4>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        Security Status
+                    </h4>
+                    <div class="security-stat">
+                        <span class="security-stat-label">🖥️ Device</span>
+                        <span class="security-stat-value">{{ device }}</span>
+                    </div>
+                    <div class="security-stat">
+                        <span class="security-stat-label">🔐 Encryption</span>
+                        <span class="security-stat-value safe">AES-256</span>
+                    </div>
+                    <div class="security-stat">
+                        <span class="security-stat-label">⚠️ Risk Level</span>
+                        <span class="security-stat-value {% if risk >= 50 %}danger{% elif risk >= 25 %}warning{% else %}safe{% endif %}">
+                            {{ risk|default(0) }}%
+                        </span>
+                    </div>
+                    <div class="security-stat">
+                        <span class="security-stat-label">🛡️ Status</span>
+                        <span class="security-stat-value {% if alert and '⚠️' in alert %}warning{% else %}safe{% endif %}">
+                            {{ alert|default('Secure') }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Activity -->
+                <div class="activity-section">
+                    <h4>📜 Security Timeline</h4>
+                    <div class="activity-timeline">
+                        {% for log in logs[:8] %}
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div>
+                                <span class="action">{{ log[1] }}</span>
+                                <span> → </span>
+                                <span>{{ log[2] }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Immutable Blockchain Audit Ledger -->
+                <div class="activity-section" style="margin-top: var(--space-xl);">
+                    <h4>
+                        <span>🔗 Blockchain Audit</span>
+                        {% if chain_valid|default(True) %}
+                        <span style="float: right; color: #10b981; font-size: 11px; padding: 2px 6px; background: rgba(16,185,129,0.1); border-radius: 4px; font-weight: 600;">✓ Verified</span>
+                        {% else %}
+                        <span style="float: right; color: #ef4444; font-size: 11px; padding: 2px 6px; background: rgba(239,68,68,0.1); border-radius: 4px; font-weight: 600;">⚠ Tampered</span>
+                        {% endif %}
+                    </h4>
+                    <div class="activity-timeline">
+                        {% if blockchain_ledger %}
+                            {% for block in blockchain_ledger[-5:] %}
+                            <div class="timeline-item">
+                                <div class="timeline-dot" style="background: #6366f1;"></div>
+                                <div>
+                                    <span class="action" style="color: #a5b4fc;">Block #{{ block.index }}</span>
+                                    <div style="font-size: 11px; margin-top: 2px;">{{ block.data }}</div>
+                                    <div style="font-size: 9px; color: var(--text-muted); font-family: monospace; word-break: break-all; margin-top: 2px;">Hash: {{ block.hash[:16] }}...</div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div style="font-size: 12px; color: var(--text-muted);">No blocks mined yet.</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <section class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-header-left">
+                        <div class="chat-header-icon">💬</div>
+                        <div>
+                            <h3>Secure File Transfer</h3>
+                            <p>End-to-end encrypted messaging</p>
+                        </div>
+                    </div>
+                    <div class="chat-header-status">
+                        Connection Encrypted
+                    </div>
+                </div>
+
+                <!-- Messages -->
+                <div class="chat-messages" id="chat-box">
+                    {% for msg in msgs %}
+                    {% if msg[1] == session['user'] %}
+                    <div class="message sent">
+                        <div class="message-avatar">{{ msg[1][0].upper() }}</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-sender">You</span>
+                                <span class="message-time">🖥️ {{ msg[5] }}</span>
+                            </div>
+                            <div class="message-text">📤 File sent</div>
+                            <div class="message-meta">
+                                <span class="msg-status delivered">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                        <polyline points="22 4 12 14.01 9 11.01"/>
+                                    </svg>
+                                    {{ msg[4] }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="message received">
+                        <div class="message-avatar">{{ msg[1][0].upper() }}</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-sender">{{ msg[1] }}</span>
+                                <span class="message-time">From receiver</span>
+                            </div>
+                            <div class="message-text">📥 Secure file received</div>
+                            <div class="message-meta">
+                                <a href="/request_otp/{{ msg[0] }}" class="download-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                    </svg>
+                                    🔐 Secure Download (OTP)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+
+                <!-- Send Form -->
+                <div class="chat-input-area">
+                    <form action="/send" method="POST" enctype="multipart/form-data" class="send-form" id="sendForm">
+                        <div class="form-row">
+                            <div class="input-wrapper">
+                                <span class="input-prefix">👤</span>
+                                <input type="text" name="receiver" class="input" placeholder="Receiver username" required style="padding-left: 44px;">
+                            </div>
+                            <div class="input-wrapper" style="flex: 2;">
+                                <input type="file" name="file" id="fileInput" required style="display: none;" onchange="updateFileName(this)">
+                                <label for="fileInput" class="btn btn-secondary" style="cursor: pointer; width: 100%;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/>
+                                        <line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                    <span id="fileLabel">Choose File</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <div class="file-selected" id="fileSelected" style="display: none;">
+                                <span>✓</span>
+                                <span id="selectedFileName"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 2 11 13"/>
+                                    <path d="m22 2-7 20-4-9-9-4 20-7z"/>
+                                </svg>
+                                Send Secure File
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function updateFileName(input) {
+            const label = document.getElementById('fileLabel');
+            const selectedDiv = document.getElementById('fileSelected');
+            const fileNameSpan = document.getElementById('selectedFileName');
+
+            if (input.files && input.files[0]) {
+                label.textContent = input.files[0].name;
+                fileNameSpan.textContent = input.files[0].name;
+                selectedDiv.style.display = 'flex';
+            }
+        }
+    </script>
+</body>
+</html>

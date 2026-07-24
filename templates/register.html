@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureShare - Create Account</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .auth-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .auth-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-3xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-left::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 70% 30%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 30% 70%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
+            animation: floatBg 20s ease-in-out infinite;
+        }
+
+        @keyframes floatBg {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-2%, 2%) rotate(-1deg); }
+            66% { transform: translate(1%, -1%) rotate(1deg); }
+        }
+
+        .auth-form-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .auth-brand {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+        }
+
+        .auth-logo {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto var(--space-lg);
+            background: var(--gradient-accent);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: var(--shadow-glow);
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .auth-brand h1 {
+            font-size: var(--font-size-2xl);
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-xs);
+        }
+
+        .auth-brand p {
+            font-size: var(--font-size-sm);
+            color: var(--text-muted);
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .auth-card h2 {
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-xs);
+        }
+
+        .auth-card > p {
+            font-size: var(--font-size-sm);
+            color: var(--text-muted);
+            margin-bottom: var(--space-xl);
+        }
+
+        .input-icon-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: var(--space-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: var(--transition-fast);
+        }
+
+        .input-icon-wrapper .input {
+            padding-left: 48px;
+        }
+
+        .input-icon-wrapper .input:focus ~ .input-icon,
+        .input-icon-wrapper .input:not(:placeholder-shown) ~ .input-icon {
+            color: var(--accent-primary);
+        }
+
+        .password-strength {
+            margin-top: var(--space-sm);
+            display: flex;
+            gap: 4px;
+        }
+
+        .strength-bar {
+            flex: 1;
+            height: 3px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            transition: var(--transition-base);
+        }
+
+        .strength-bar.active.weak { background: var(--danger); }
+        .strength-bar.active.medium { background: var(--warning); }
+        .strength-bar.active.strong { background: var(--success); }
+
+        .strength-text {
+            font-size: var(--font-size-xs);
+            margin-top: var(--space-xs);
+            color: var(--text-muted);
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: var(--space-md);
+            margin-top: var(--space-md);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-auth::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn-auth:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: var(--space-xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .auth-footer p {
+            font-size: var(--font-size-sm);
+            color: var(--text-muted);
+        }
+
+        .auth-footer a {
+            font-weight: 600;
+        }
+
+        .auth-footer a:hover {
+            color: var(--accent-primary);
+        }
+
+        .error-msg {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            margin-bottom: var(--space-lg);
+            color: var(--danger);
+            font-size: var(--font-size-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            animation: shakeError 0.4s ease-out;
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .auth-right {
+            flex: 1;
+            position: relative;
+            background: var(--gradient-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-3xl);
+            overflow: hidden;
+        }
+
+        .auth-right::before {
+            content: "";
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(from 180deg, transparent, rgba(139, 92, 246, 0.08), transparent, rgba(59, 130, 246, 0.08), transparent);
+            animation: rotateConic 20s linear infinite reverse;
+        }
+
+        @keyframes rotateConic {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .auth-features {
+            position: relative;
+            z-index: 1;
+            max-width: 400px;
+        }
+
+        .auth-features h3 {
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-xl);
+            text-align: center;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+            padding: var(--space-md);
+            background: var(--bg-glass);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition-base);
+        }
+
+        .feature-item:hover {
+            background: var(--bg-elevated);
+            border-color: var(--border-accent);
+            transform: translateX(5px);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-glow);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .feature-text p {
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .terms-note {
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: var(--space-lg);
+        }
+
+        @media (max-width: 900px) {
+            .auth-right {
+                display: none;
+            }
+            .auth-left {
+                padding: var(--space-xl);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-form-container">
+                <div class="auth-brand">
+                    <div class="auth-logo">🔐</div>
+                    <h1>SecureShare</h1>
+                    <p>AI-Based Secure File Transfer</p>
+                </div>
+
+                <div class="auth-card">
+                    <h2>Create your account</h2>
+                    <p>Join thousands of users in secure file sharing</p>
+
+                    {% if error %}
+                    <div class="error-msg">
+                        <span>⚠️</span>
+                        <span>{{ error }}</span>
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" action="/register">
+                        <div class="input-group">
+                            <div class="input-icon-wrapper">
+                                <input type="text" name="user" id="username" class="input" placeholder="Choose a username" required autocomplete="username">
+                                <span class="input-icon">👤</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <div class="input-icon-wrapper">
+                                <input type="password" name="pwd" id="password" class="input" placeholder="Create a password" required autocomplete="new-password" oninput="checkPasswordStrength(this.value)">
+                                <span class="input-icon">🔒</span>
+                            </div>
+                            <div class="password-strength" id="strengthBars">
+                                <div class="strength-bar" id="bar1"></div>
+                                <div class="strength-bar" id="bar2"></div>
+                                <div class="strength-bar" id="bar3"></div>
+                                <div class="strength-bar" id="bar4"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-auth">
+                            <span>Create Account</span>
+                            <span>→</span>
+                        </button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="/">Sign in</a></p>
+                    </div>
+
+                    <p class="terms-note">By creating an account, you agree to our secure data processing terms</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-features">
+                <h3>Why Choose SecureShare?</h3>
+
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-text">
+                        <h4>Lightning Fast</h4>
+                        <p>Optimized transfer speeds without compromising security</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🔐</div>
+                    <div class="feature-text">
+                        <h4>Zero-Knowledge Architecture</h4>
+                        <p>Even we can't see your files - only you hold the keys</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-text">
+                        <h4>AI-Powered Security</h4>
+                        <p>Machine learning detects anomalies and threats in real-time</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🌍</div>
+                    <div class="feature-text">
+                        <h4>Global Compliance</h4>
+                        <p>GDPR, HIPAA, and SOC2 compliant infrastructure</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkPasswordStrength(password) {
+            const bars = [
+                document.getElementById('bar1'),
+                document.getElementById('bar2'),
+                document.getElementById('bar3'),
+                document.getElementById('bar4')
+            ];
+            const text = document.getElementById('strengthText');
+
+            // Reset
+            bars.forEach(bar => {
+                bar.classList.remove('active', 'weak', 'medium', 'strong');
+            });
+
+            if (!password) {
+                text.textContent = '';
+                return;
+            }
+
+            let strength = 0;
+
+            // Length >= 8
+            if (password.length >= 8) strength++;
+            // Has number
+            if (/\d/.test(password)) strength++;
+            // Has lowercase
+            if (/[a-z]/.test(password)) strength++;
+            // Has special char
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) strength++;
+
+            const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+            const classes = ['', 'weak', 'medium', 'medium', 'strong'];
+
+            for (let i = 0; i < strength; i++) {
+                bars[i].classList.add('active', classes[strength]);
+            }
+
+            text.textContent = password.length > 0 ? labels[strength] : '';
+            text.style.color = strength <= 1 ? 'var(--danger)' : strength <= 2 ? 'var(--warning)' : 'var(--success)';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureShare - Verify OTP</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .otp-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-2xl);
+        }
+
+        .otp-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .otp-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: var(--space-3xl);
+            text-align: center;
+            animation: cardEnter 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .otp-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+        }
+
+        .otp-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--space-xl);
+            background: var(--gradient-glow);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            animation: iconPulse 2s ease-in-out infinite;
+            box-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px var(--accent-glow); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px var(--accent-glow); }
+        }
+
+        .otp-card h2 {
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-sm);
+        }
+
+        .otp-card > p {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-2xl);
+            font-size: var(--font-size-sm);
+        }
+
+        .otp-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+
+        .otp-input-wrapper {
+            position: relative;
+        }
+
+        .otp-input {
+            width: 100%;
+            padding: var(--space-lg);
+            background: var(--bg-glass);
+            border: 2px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 12px;
+            transition: var(--transition-base);
+            outline: none;
+        }
+
+        .otp-input::placeholder {
+            letter-spacing: 4px;
+            font-size: var(--font-size-lg);
+            color: var(--text-muted);
+        }
+
+        .otp-input:hover {
+            border-color: var(--border-accent);
+            background: var(--bg-elevated);
+        }
+
+        .otp-input:focus {
+            border-color: var(--accent-primary);
+            background: var(--bg-elevated);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        .otp-hint {
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+            margin-top: var(--space-sm);
+        }
+
+        .btn-otp {
+            width: 100%;
+            padding: var(--space-lg);
+            font-size: var(--font-size-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-otp::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn-otp:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: var(--space-md);
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            margin-top: var(--space-lg);
+        }
+
+        .security-note svg {
+            color: var(--accent-primary);
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="otp-page">
+        <div class="otp-container">
+            <div class="otp-card">
+                <div class="otp-icon">🔐</div>
+                <h2>Verify Your Identity</h2>
+                <p>Enter the one-time password sent to your secure device</p>
+
+                <form class="otp-form" method="POST" action="/verify_otp">
+                    <div class="otp-input-wrapper">
+                        <input type="text" name="otp" class="otp-input" placeholder="------" maxlength="6" required autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}">
+                        <div class="otp-hint">Enter the 6-digit code</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-otp">
+                        <span>✓</span>
+                        <span>Verify & Download</span>
+                    </button>
+                </form>
+
+                <div class="security-note">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    <span>This code expires in 5 minutes for your security</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-focus next input and handle paste
+        const otpInput = document.querySelector('.otp-input');
+
+        otpInput.addEventListener('input', function(e) {
+            // Only allow numbers
+            this.value = this.value.replace(/[^0-9]/g, '');
+
+            // Limit to 6 digits
+            if (this.value.length > 6) {
+                this.value = this.value.slice(0, 6);
+            }
+        });
+
+        otpInput.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const pastedData = (e.clipboardData || window.clipboardData).getData('text');
+            const numbers = pastedData.replace(/[^0-9]/g, '').slice(0, 6);
+            this.value = numbers;
+        });
+    </script>
+</body>
+</html>
